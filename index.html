@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Devis Maquette">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Saira:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:        #EFEAE0;
@@ -562,6 +562,65 @@
 .bt-sub{font-size:12px;color:var(--ink-soft);margin-top:2px;}
 .bord-statuts{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
 .bord-statut{border:1.5px solid;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:600;background:#fff;}
+
+/* ---------- Devis client « bandeau noir » (modèle commun D-Riv 3D, 14/12/2026) ---------- */
+.devis-a4{--dv-noir:#101113;--dv-orange:#c2581c;--dv-orange-clair:#ec8a4e;--dv-fond:#f7e6db;--dv-gris:#6b6b70;
+  font-family:'Public Sans',sans-serif;color:#1d1d1f;background:#fff;max-width:794px;margin:0 auto;box-shadow:0 1px 8px rgba(0,0,0,.12);
+  display:flex;flex-direction:column;font-size:13px;line-height:1.45;}
+.devis-a4 > *:not(.dv-band-wrap){margin-left:40px;margin-right:40px;}
+#clientBreakdownContainer{margin:0 !important;}
+.dv-band{background:var(--dv-noir);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:30px 40px;}
+.dv-band img{height:52px;width:auto;display:block;}
+.dv-band .dv-titre{font-family:'Saira',sans-serif;font-weight:700;font-size:44px;line-height:1;text-align:right;letter-spacing:.5px;}
+.dv-band .dv-num{font-family:'IBM Plex Mono',monospace;color:var(--dv-orange-clair);font-size:15px;text-align:right;margin-top:8px;}
+.dv-corps{padding:24px 40px 0;}
+.dv-parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.dv-lbl{font-size:10.5px;color:var(--dv-gris);margin-bottom:4px;font-weight:500;}
+.dv-parties p{margin:0;font-size:13px;line-height:1.5;}
+.dv-nom{font-size:14px;font-weight:600;}
+.dv-dates{display:flex;gap:40px;margin-top:16px;}
+.dv-projet{margin-top:18px;font-size:14px;font-weight:600;}
+.dv-projet small{display:block;font-weight:400;font-size:12px;color:var(--dv-gris);}
+table.dv-lignes{width:100%;border-collapse:collapse;margin-top:14px;}
+table.dv-lignes th{background:var(--dv-noir);color:#fff;font-weight:600;font-size:11.5px;text-align:left;padding:9px 8px;}
+table.dv-lignes td{padding:8px;border-bottom:1px solid #e4e4e4;font-size:13px;vertical-align:top;}
+table.dv-lignes td.dv-des{font-weight:600;}
+table.dv-lignes td.dv-des small{display:block;font-weight:400;font-size:11px;color:var(--dv-gris);margin-top:2px;}
+table.dv-lignes .n{text-align:right;white-space:nowrap;}
+.dv-totaux{display:flex;justify-content:flex-end;margin-top:10px;}
+table.dv-tot{width:300px;border-collapse:collapse;}
+table.dv-tot td{padding:5px 8px;font-size:13px;}
+table.dv-tot td.val{text-align:right;white-space:nowrap;}
+table.dv-tot tr.total td{background:var(--dv-orange);color:#fff;font-family:'Saira',sans-serif;font-weight:700;font-size:19px;padding:9px 10px;}
+.devis-a4 .choix{margin:14px 0 0;}
+.devis-a4 .choix h4{font-family:'Public Sans',sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--dv-gris);font-weight:600;margin:0 0 6px;}
+.devis-a4 .choix-grid{gap:8px;grid-template-columns:repeat(3,1fr);}
+.devis-a4 .choix-card{border:1px solid #d6d6d6;border-radius:0;padding:9px 12px;background:#fff;}
+.devis-a4 .choix-card.actif{border:2px solid var(--dv-orange);background:var(--dv-fond);}
+.devis-a4 .choix-card.actif .cc-prix{color:var(--dv-orange);}
+.devis-a4 .choix-card .cc-nom{font-weight:600;font-size:13.5px;}
+.devis-a4 .choix-card .cc-desc{font-size:11px;color:var(--dv-gris);min-height:0;margin:2px 0 4px;}
+.devis-a4 .choix-card .cc-prix{font-family:'Saira',sans-serif;font-size:16px;font-weight:700;}
+.devis-a4 .choix-card .cc-sub{font-size:10px;color:var(--dv-gris);}
+.devis-a4 .choix-card .cc-sub:empty{display:none;}
+.devis-a4 .choix-note{font-size:10.5px;color:var(--dv-gris);margin:5px 0 0;}
+.devis-a4 .choix-ctrl{margin-top:14px;}
+.dv-cond{margin-top:14px;font-size:12.5px;line-height:1.55;}
+.devis-a4 .bon-accord{margin-top:16px;margin-bottom:0;font-size:12px;color:var(--dv-gris);}
+.devis-a4 .bon-accord-zone{border:1.5px solid var(--dv-noir);border-radius:0;min-height:78px;}
+.dv-bas{margin-top:auto !important;padding-top:14px;}
+.dv-legal{font-size:9.5px;color:var(--dv-gris);line-height:1.45;margin:0 0 10px;}
+.devis-a4 .dv-foot{border-top:3px solid var(--dv-orange);margin:0 -40px;padding:10px 40px 16px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#444;}
+.dv-echelle{display:inline-flex;border:1px solid var(--dv-noir);}
+.dv-echelle i{display:block;width:16px;height:6px;background:#fff;}
+.dv-echelle i:nth-child(odd){background:var(--dv-noir);}
+.abby-pre{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:#f5f5f5;border-radius:6px;padding:12px;line-height:1.55;white-space:pre-wrap;max-height:55vh;overflow:auto;margin:10px 0;}
+@page devis{ size:A4; margin:0; }
+@media print{
+  #tabClient .devis-a4{page:devis;width:210mm;max-width:none;min-height:297mm;margin:0;box-shadow:none;}
+  .devis-a4 .choix-ctrl{display:none !important;}
+}
+body.dv-mesure #tabClient .devis-a4{width:794px;max-width:none;min-height:0;}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -740,13 +799,14 @@
       <h3>Identification</h3>
       <div class="field-grid">
         <div class="field"><label for="p_nom">Nom du projet</label><input type="text" id="p_nom" placeholder="Ex. Villa Moreau"></div>
-        <div class="field"><label for="p_numero_devis">N° de devis</label><input type="text" id="p_numero_devis" placeholder="Ex. MQ-2026-001"></div>
+        <div class="field"><label for="p_numero_devis">N° de devis</label><input type="text" id="p_numero_devis" placeholder="Ex. D-2027-MAQ-001"></div>
         <div class="field"><label for="p_date_devis">Date du devis</label><input type="date" id="p_date_devis"></div>
         <div class="field"><label for="p_statut">Statut</label><select id="p_statut"></select></div>
         <div class="field"><label for="p_client">Client</label><input type="text" id="p_client" placeholder="Ex. M. et Mme Moreau"></div>
         <div class="field"><label for="p_adresse">Adresse client</label><input type="text" id="p_adresse" placeholder="Ex. 12 rue des Lilas, 75001 Paris">
           <button type="button" class="btn" id="btnAdresse" style="margin-top:6px;font-size:12px;padding:5px 10px;">📍 Remplir les dimensions depuis l'adresse (essai)</button>
           <div id="adresseInfo" class="hint" style="margin-top:6px;"></div></div>
+        <div class="field"><label for="p_siren">SIREN du client</label><input type="text" id="p_siren" placeholder="9 chiffres, si professionnel" inputmode="numeric"></div>
         <div class="field"><label for="p_email">E-mail client</label><input type="email" id="p_email" placeholder="contact@exemple.fr"></div>
         <div class="field"><label for="p_telephone">Téléphone client</label><input type="tel" id="p_telephone" placeholder="06 00 00 00 00"></div>
         <div class="field full"><label for="p_description">Description du projet</label><input type="text" id="p_description" placeholder="Ex. Maquette villa R+1 avec jardin paysager"></div>
@@ -953,9 +1013,13 @@
 
       <h3>Mentions du devis</h3>
       <div class="field-grid">
-        <div class="field"><label for="param_nom_legal">Nom de l'entreprise</label><input type="text" id="param_nom_legal" placeholder="Ex. Prénom Nom EI — D-RIV3D Création"><span class="unit">obligatoire sur les factures</span></div>
-        <div class="field"><label for="param_adresse_atelier">Adresse de l'atelier</label><input type="text" id="param_adresse_atelier" placeholder="Rue, code postal, ville"><span class="unit">obligatoire sur les factures</span></div>
-        <div class="field"><label for="param_siret">SIRET</label><input type="text" id="param_siret" placeholder="14 chiffres" inputmode="numeric"><span class="unit">affiché en haut du devis</span></div>
+        <div class="field full"><p class="hint" style="margin:0;">Émetteur des devis : ces champs valent pour tous les devis de cet appareil (anciens compris). Ils restent sur l'appareil et ne sont pas publiés en ligne.</p></div>
+        <div class="field"><label for="id_nom_commercial">Nom commercial</label><input type="text" id="id_nom_commercial" placeholder="Ex. D-Riv 3D"></div>
+        <div class="field"><label for="param_nom_legal">Nom et statut</label><input type="text" id="param_nom_legal" placeholder="Ex. Prénom NOM, EI"><span class="unit">obligatoire sur les devis</span></div>
+        <div class="field"><label for="param_adresse_atelier">Adresse</label><input type="text" id="param_adresse_atelier" placeholder="Rue, code postal, ville"><span class="unit">obligatoire sur les devis</span></div>
+        <div class="field"><label for="id_telephone">Téléphone</label><input type="tel" id="id_telephone" placeholder="06 00 00 00 00"></div>
+        <div class="field"><label for="id_email">E-mail</label><input type="email" id="id_email" placeholder="contact@exemple.fr"></div>
+        <div class="field"><label for="param_siret">SIRET</label><input type="text" id="param_siret" placeholder="14 chiffres" inputmode="numeric"><span class="unit" id="siretInfo">14 chiffres</span></div>
         <div class="field"><label for="param_validite_jours">Durée de validité du devis</label><input type="number" id="param_validite_jours" step="1"><span class="unit">jours</span></div>
         <div class="field"><label for="param_acompte_pct">Acompte à la commande</label><input type="number" id="param_acompte_pct" step="5"><span class="unit">% du total (0 = pas d'acompte)</span></div>
         <div class="field"><label for="param_delai_fab">Délai de fabrication</label><input type="text" id="param_delai_fab" placeholder="Ex. 4 à 6 semaines"><span class="unit">après validation des plans et de l'acompte</span></div>
@@ -1052,16 +1116,23 @@
       <!-- Vue client -->
       <div id="tabClient" class="tab-pane active">
         <div id="factureBar" class="facture-bar no-print"></div>
-        <div id="clientBreakdownContainer"></div>
-        <table class="summary" id="clientSummaryTable"></table>
-        <div class="choix-ctrl no-print">
-          <label><input type="checkbox" id="chkFormules"> Montrer les formules au client</label>
-          <label><input type="checkbox" id="chkEchelles"> Montrer le comparateur d'échelles</label>
+        <div class="devis-a4" id="devisA4">
+          <div id="clientBreakdownContainer"></div>
+          <div class="dv-totaux"><table class="dv-tot" id="clientSummaryTable"></table></div>
+          <div class="choix-ctrl no-print">
+            <label><input type="checkbox" id="chkFormules"> Montrer les formules au client</label>
+            <label><input type="checkbox" id="chkEchelles"> Montrer le comparateur d'échelles</label>
+          </div>
+          <div id="choixContainer"></div>
+          <div class="dv-cond" id="clientConditions"></div>
+          <div class="bon-accord" id="bonAccord"><div><div class="dv-lbl">Bon pour accord</div><span>Date, signature et mention « Bon pour accord »</span></div><div class="bon-accord-zone"></div></div>
+          <div class="dv-bas">
+            <p class="dv-legal" id="devisLegal"></p>
+            <div class="dv-foot"><span>d-riv3d.fr · Maquettes d'architecture et créations numériques</span><span class="dv-echelle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+          </div>
         </div>
-        <div id="choixContainer"></div>
-        <div class="bon-accord" id="bonAccord"><div><strong>Bon pour accord</strong><br><span>Date, signature et mention « Bon pour accord »</span></div><div class="bon-accord-zone"></div></div>
-        <div class="chart-section"><div class="chart-title">Répartition des coûts</div><div class="chart-wrap" id="clientChartWrap"></div></div>
-        <div class="client-qr-wrap" id="clientQrWrap"><div class="cl-qr-label" style="font-size:10px;color:var(--ink-soft);margin-bottom:6px;">QR code projet</div></div>
+        <div class="chart-section no-print"><div class="chart-title">Répartition des coûts <small style="font-family:'IBM Plex Sans',sans-serif;font-size:11px;color:var(--ink-soft);">(pour toi, pas imprimé)</small></div><div class="chart-wrap" id="clientChartWrap"></div></div>
+        <div class="client-qr-wrap no-print" id="clientQrWrap"><div class="cl-qr-label" style="font-size:10px;color:var(--ink-soft);margin-bottom:6px;">QR code projet</div></div>
       </div>
       <!-- Estimatif détaillé -->
       <div id="tabDetail" class="tab-pane" style="display:none;overflow-x:hidden;">
@@ -1133,26 +1204,42 @@
 
   const MENTION_TVA = 'TVA non applicable, art. 293 B du CGI';
 
-  // ---------- Numéro de devis automatique : MQ-AAAA-NNN ----------
+  // ---------- Numéro de devis automatique : D-AAAA-MAQ-NNN (ancien format MQ-AAAA-NNN encore reconnu) ----------
+  // AAAA = année de la date du devis ; le compteur repart à 001 chaque année ; un devis refait garde son numéro + -V2, -V3…
   const COMPTEUR_KEY = 'devis_maquette_compteur';
+  const CODE_LOGICIEL = 'MAQ';
   function numeroInfo(num){
-    const m = /^MQ-(\d{4})-(\d+)$/.exec(String(num || '').trim());
-    return m ? { an: +m[1], n: +m[2] } : null;
+    const m = /^(?:MQ-(\d{4})|D-(\d{4})-MAQ)-(\d+)(?:-V(\d+))?$/i.exec(String(num || '').trim());
+    return m ? { an: +(m[1] || m[2]), n: +m[3], v: m[4] ? +m[4] : 1 } : null;
   }
-  function prochainNumero(){
-    const an = new Date().getFullYear();
+  function formatNumero(an, n){ return 'D-' + an + '-' + CODE_LOGICIEL + '-' + String(n).padStart(3, '0'); }
+  function anneeDevis(iso){ const m = /^(\d{4})-/.exec(iso || ''); return m ? +m[1] : new Date().getFullYear(); }
+  function prochainNumero(an){
+    an = an || new Date().getFullYear();
     let max = 0;
     try { const c = numeroInfo(localStorage.getItem(COMPTEUR_KEY)); if (c && c.an === an) max = c.n; } catch(e){}
     libLoad().forEach(e => {
       try { const i = numeroInfo(JSON.parse(e.data).projet.numero_devis); if (i && i.an === an && i.n > max) max = i.n; } catch(err){}
     });
-    return 'MQ-' + an + '-' + String(max + 1).padStart(3, '0');
+    return formatNumero(an, max + 1);
+  }
+  // Devis refait : même numéro + -V2, -V3… (jamais un numéro déjà pris)
+  function prochaineVersion(num){
+    const base = String(num || '').trim().replace(/-V\d+$/i, '');
+    const mv = /-V(\d+)$/i.exec(String(num || '').trim());
+    let max = mv ? +mv[1] : 1;
+    libLoad().forEach(e => {
+      try { const x = String(JSON.parse(e.data).projet.numero_devis || '').trim();
+        const m = /-V(\d+)$/i.exec(x);
+        if (x.replace(/-V\d+$/i, '') === base) max = Math.max(max, m ? +m[1] : 1); } catch(err){}
+    });
+    return base + '-V' + (max + 1);
   }
   function retenirNumero(num){
     const i = numeroInfo(num); if (!i) return;
     try {
       const c = numeroInfo(localStorage.getItem(COMPTEUR_KEY));
-      if (!c || c.an < i.an || (c.an === i.an && c.n < i.n)) localStorage.setItem(COMPTEUR_KEY, num);
+      if (!c || c.an < i.an || (c.an === i.an && c.n < i.n)) localStorage.setItem(COMPTEUR_KEY, formatNumero(i.an, i.n));
     } catch(e){}
   }
   function aujourdhuiISO(){
@@ -1160,8 +1247,8 @@
     return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
   }
   function numeroterNouveau(st){
-    if (!st.projet.numero_devis){ st.projet.numero_devis = prochainNumero(); st.projet.numero_auto = true; st.projet.numero_reserve = false; }
     if (!st.projet.date_devis) st.projet.date_devis = aujourdhuiISO();
+    if (!st.projet.numero_devis){ st.projet.numero_devis = prochainNumero(anneeDevis(st.projet.date_devis)); st.projet.numero_auto = true; st.projet.numero_reserve = false; }
   }
 
   // ---------- Statuts et relances ----------
@@ -1368,23 +1455,54 @@
   }
   let vueFacture = false;
 
+  // ---------- Émetteur du devis : rangé à part (même pour tous les projets de l'appareil, jamais dans le code publié) ----------
+  const IDENTITE_KEY = 'devis_maquette_identite';
+  var identiteAffichee = false;
+  function identite(){
+    let id = null;
+    try { id = JSON.parse(localStorage.getItem(IDENTITE_KEY) || 'null'); } catch(e){}
+    if (!id){   // première fois : on reprend ce qui était saisi dans les réglages
+      let g = {}; try { g = (JSON.parse(localStorage.getItem('atelier_devis_params_v1') || '{}').params) || {}; } catch(e){}
+      id = { nom_commercial:'D-Riv 3D', nom_legal: g.nom_legal || '', adresse: g.adresse_atelier || '', telephone:'', email:'driv3dfr@gmail.com', siret: g.siret || '' };
+    }
+    return id;
+  }
+  function chiffres(v){ return String(v || '').replace(/\D/g, ''); }
+  function siretAffiche(v){ const c = chiffres(v); return c.length === 14 ? c.replace(/^(\d{3})(\d{3})(\d{3})(\d{5})$/, '$1 $2 $3 $4') : String(v || '').trim(); }
+  function sirenAffiche(v){ const c = chiffres(v); return c.length === 9 ? c.replace(/^(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3') : String(v || '').trim(); }
+  function afficherIdentite(){
+    const id = identite(), v = (k, x) => { const el = document.getElementById(k); if (el) el.value = x || ''; };
+    v('id_nom_commercial', id.nom_commercial); v('param_nom_legal', id.nom_legal); v('param_adresse_atelier', id.adresse);
+    v('id_telephone', id.telephone); v('id_email', id.email); v('param_siret', id.siret);
+    infoSiret();
+    identiteAffichee = true;
+  }
+  function enregistrerIdentite(){
+    const g = k => { const el = document.getElementById(k); return el ? el.value.trim() : ''; };
+    if (!identiteAffichee || !document.getElementById('id_nom_commercial')) return;   // jamais enregistrer des champs pas encore remplis
+    const id = { nom_commercial: g('id_nom_commercial'), nom_legal: g('param_nom_legal'), adresse: g('param_adresse_atelier'),
+      telephone: g('id_telephone'), email: g('id_email'), siret: g('param_siret') };
+    try { localStorage.setItem(IDENTITE_KEY, JSON.stringify(id)); } catch(e){}
+    infoSiret();
+  }
+  function infoSiret(){
+    const el = document.getElementById('siretInfo'); if (!el) return;
+    const n = chiffres(document.getElementById('param_siret').value).length;
+    el.textContent = n === 14 || n === 0 ? '14 chiffres' : '⚠ ' + n + ' chiffres au lieu de 14';
+    el.style.color = n === 14 || n === 0 ? '' : '#b03a2e';
+  }
+
   // ---------- Conditions en bas du devis : validité, acompte, délai, signature ----------
+  const MENTIONS_BAS = "Nature : prestation de services. Pas d'escompte pour paiement anticipé. En cas de retard de paiement : pénalités au taux de la BCE majoré de 10 points et, pour un client professionnel, indemnité forfaitaire de 40 € pour frais de recouvrement.";
   function conditionsDevis(pr, p, total, fmt){
     const lignes = [];
-    const base = pr.date_devis ? new Date(pr.date_devis + 'T12:00:00') : new Date();
-    const jours = parseInt(p.validite_jours, 10);
-    if (jours > 0){
-      const fin = new Date(base.getTime() + jours * 86400000);
-      lignes.push(`Devis valable ${jours} jours, jusqu'au ${fin.toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' })}.`);
-    }
     const ac = parseFloat(p.acompte_pct);
-    if (ac > 0) lignes.push(ac >= 100 ? `Règlement de ${fmt(total)} à la commande.`
-      : `Acompte de ${ac} % à la commande, soit ${fmt(total * ac / 100)}. Solde de ${fmt(total * (1 - ac / 100))} à la livraison.`);
-    if (p.delai_fab) lignes.push(`Délai de fabrication : ${escapeHtml(p.delai_fab)} après validation des plans${ac > 0 ? ' et réception de l\'acompte' : ''}.`);
+    if (ac > 0) lignes.push(ac >= 100 ? `Règlement de <strong>${fmt(total)}</strong> à la commande.`
+      : `Acompte de ${ac} % à la commande, soit <strong>${fmt(total * ac / 100)}</strong>. Solde de ${fmt(total * (1 - ac / 100))} à la livraison.`);
+    if (p.delai_fab) lignes.push(`Délai : ${escapeHtml(p.delai_fab)} après validation des plans${ac > 0 ? ' et réception de l\'acompte' : ''}.`);
     const o = (state && state.options) || {};
     if (o.cloche_plexi || o.cadre_metal) lignes.push(`${o.cloche_plexi && o.cadre_metal ? 'Cloche plexiglas et cadre métal' : o.cloche_plexi ? 'Cloche plexiglas' : 'Cadre métal'} : prix estimé, confirmé à la commande après devis du sous-traitant.`);
-    let html = lignes.length ? `<tr><td class="label" colspan="2" style="font-size:12px;color:var(--ink-soft);padding-top:8px;line-height:1.5;">${lignes.join('<br>')}</td></tr>` : '';
-    return html;
+    return lignes.join(' ');
   }
 
   // Met à jour les anciennes valeurs par défaut (calage STL sur Bati Tole : 45 STL → 11 kg réels, ≈ 168 h)
@@ -1522,10 +1640,15 @@
     state.projet.adresse = document.getElementById('p_adresse').value;
     state.projet.email = document.getElementById('p_email').value;
     state.projet.telephone = document.getElementById('p_telephone').value;
+    state.projet.siren = document.getElementById('p_siren').value.trim();
     const numSaisi = document.getElementById('p_numero_devis').value;
     if (numSaisi !== (state.projet.numero_devis || '')) state.projet.numero_auto = false;   // numéro tapé à la main : on n'y touche plus
     state.projet.numero_devis = numSaisi;
     state.projet.date_devis = document.getElementById('p_date_devis').value;
+    // Numéro automatique pas encore réservé : il suit l'année de la date du devis
+    { const i = numeroInfo(state.projet.numero_devis), an = anneeDevis(state.projet.date_devis);
+      if (state.projet.numero_auto && !state.projet.numero_reserve && i && i.an !== an){
+        state.projet.numero_devis = prochainNumero(an); document.getElementById('p_numero_devis').value = state.projet.numero_devis; } }
     changerStatut(state, document.getElementById('p_statut').value);
     state.projet.description = document.getElementById('p_description').value;
     state.projet.echelle = document.getElementById('p_echelle').value;
@@ -1575,9 +1698,7 @@
     p.vernis = parseFloat(document.getElementById('param_vernis').value) || 0;
     p.bois_jupe = parseFloat(document.getElementById('param_bois_jupe').value) || 0;
     p.tasseaux = parseFloat(document.getElementById('param_tasseaux').value) || 0;
-    p.siret = document.getElementById('param_siret').value.trim();
-    p.nom_legal = document.getElementById('param_nom_legal').value.trim();
-    p.adresse_atelier = document.getElementById('param_adresse_atelier').value.trim();
+    enregistrerIdentite();
     p.delai_fab = document.getElementById('param_delai_fab').value.trim();
     ['validite_jours','acompte_pct'].forEach(k => { const v = parseFloat(document.getElementById('param_'+k).value); p[k] = isNaN(v) ? defaultParams()[k] : v; });
     ['ext_dessin_pct','ext_impr_pct','etage_repete_pct','masse_m2','degr_seuil1','degr_pct1','degr_seuil2','degr_pct2','dessin_seuil1','dessin_pct1','dessin_seuil2','dessin_pct2','releve_m2_h','dessin_brut_base','dessin_brut_m2','dessin_std_base','dessin_std_m2','dessin_det_base','dessin_det_m2','plans_papier_m2','filament_kg','machine_h','prep_impr_base','prep_impr_par_h','impr_h_cm2','impr_g_cm2','bois_base_h','bois_par_m_h','assemblage_base_h','assemblage_par_cm2','jardin_base_h','jardin_par_cm2','pied_h_machine','stl_remplissage','stl_g_par_h','elec_int_dessin_h','elec_ext_dessin_h','eclairage_int_max_m2','alerte_pct','alerte_impr_h','elec_int_montage_base','elec_int_montage_50','elec_ext_montage_base','elec_ext_montage_50','connectee_h_dessin','connectee_h_montage','connectee_mat','express_pct'].forEach(k => { const v = parseFloat(document.getElementById('param_'+k).value); p[k] = isNaN(v) ? defaultParams()[k] : v; });
@@ -1599,6 +1720,7 @@
     document.getElementById('p_adresse').value = state.projet.adresse||'';
     document.getElementById('p_email').value = state.projet.email||'';
     document.getElementById('p_telephone').value = state.projet.telephone||'';
+    document.getElementById('p_siren').value = state.projet.siren||'';
     document.getElementById('p_numero_devis').value = state.projet.numero_devis||'';
     document.getElementById('p_date_devis').value = state.projet.date_devis||'';
     document.getElementById('p_statut').value = state.projet.statut || 'brouillon';
@@ -1636,9 +1758,7 @@
     document.getElementById('param_plateau').value = p.plateau;
     document.getElementById('param_enduit').value = p.enduit;
     document.getElementById('param_flocage').value = p.flocage;
-    document.getElementById('param_siret').value = p.siret || '';
-    document.getElementById('param_nom_legal').value = p.nom_legal || '';
-    document.getElementById('param_adresse_atelier').value = p.adresse_atelier || '';
+    afficherIdentite();
     document.getElementById('param_delai_fab').value = p.delai_fab || '';
     document.getElementById('param_validite_jours').value = p.validite_jours;
     document.getElementById('param_acompte_pct').value = p.acompte_pct;
@@ -2290,16 +2410,16 @@
           if (f.expo){ st.options.cloche_plexi = true; st.options.cadre_metal = true; st.options.connectee = true; }
           st.options.exterieur_seul = extSeul;
         });
-        return { nom: f.nom, desc: f.desc, prix: prixClient(d), sub: f.expo ? 'Toutes options, connecté, cloche et cadre' : f.toutes ? 'Jardin, mobilier, éclairages' : 'Maquette seule' };
+        return { nom: f.nom, desc: f.desc, prix: prixClient(d), sub: '' };
       });
       // Cinquième carte : le devis tel qu'il est (niveau + options cochées), rangée selon son prix
       const fCur = FORMULES.find(f => f.cle === ({ paysage:'complet', complet:'total' }[pr.niveau] || pr.niveau || 'standard'));
       const avecOpt = Object.values(state.options || {}).some(v => v) || (state.materiaux || []).some(m => parseFloat(m.quantite) > 0);
       const dCur = simuler(() => {});
       const votre = { nom: 'Votre devis', desc: (fCur ? fCur.nom : 'Formule choisie') + (avecOpt ? ' avec les options choisies.' : ', sans option.'),
-        prix: prixClient(dCur), sub: dCur.remise > 0 ? 'Avant remise de ' + fmt(dCur.remise) : 'Formule retenue', actif: true };
+        prix: prixClient(dCur), sub: dCur.remise > 0 ? 'Avant remise de ' + fmt(dCur.remise) : '', actif: true };
       const memePrix = liste.findIndex(c => Math.abs(c.prix - votre.prix) < 0.01);
-      if (memePrix >= 0){ liste[memePrix].actif = true; liste[memePrix].sub += ' · votre devis'; }
+      if (memePrix >= 0){ liste[memePrix].actif = true; liste[memePrix].sub = 'Votre devis'; }
       else {
         let i = liste.findIndex(c => c.prix > votre.prix);
         if (i < 0) i = liste.length;
@@ -2307,7 +2427,7 @@
       }
       const cartes = liste.map(c => `<div class="choix-card${c.actif ? ' actif' : ''}"><div class="cc-nom">${c.nom}</div><div class="cc-desc">${c.desc}</div>
           <div class="cc-prix">${fmt(c.prix)}</div><div class="cc-sub">${c.sub}</div></div>`).join('');
-      html += `<div class="choix"><h4>Formules au choix</h4><div class="choix-grid${liste.length >= 6 ? ' six' : ''}">${cartes}</div></div>`;
+      html += `<div class="choix"><h4>Formules au choix (mêmes plans, prix indicatifs)</h4><div class="choix-grid${liste.length >= 6 ? ' six' : ''}">${cartes}</div></div>`;
     }
     if (eCk.checked){
       const ech = [50, 75, 100];
@@ -2318,48 +2438,100 @@
         const m = d.emprise, r = x => Math.round(x);
         const taille = m.jardin ? `Socle ≈ ${r(m.socle)} × ${r(m.socle)} cm` : `Maquette ≈ ${r(m.l)} × ${r(m.w)} cm`;
         return `<div class="choix-card${e === cur ? ' actif' : ''}"><div class="cc-nom">1:${e}</div><div class="cc-desc">${taille}</div>
-          <div class="cc-prix">${fmt(prixClient(d))}</div><div class="cc-sub">${e === cur ? 'Échelle de ce devis' : 'Même formule'}</div></div>`;
+          <div class="cc-prix">${fmt(prixClient(d))}</div><div class="cc-sub">${e === cur ? 'Échelle de ce devis' : ''}</div></div>`;
       }).join('');
       html += `<div class="choix"><h4>Comparateur d'échelles</h4><div class="choix-grid">${cartes}</div></div>`;
     }
-    if (html) html += `<p style="font-size:11.5px;color:var(--ink-soft);margin:6px 0 0;">Toiture amovible incluse dans toutes les formules. Prix indicatifs avant remise, calculés sur les mêmes plans.</p>`;
+    if (html) html += `<p class="choix-note">Toiture amovible incluse dans toutes les formules. Prix indicatifs avant remise.</p>`;
     box.innerHTML = html;
   }
 
+  // Barre au-dessus du devis : préparer la facture Abby, refaire le devis (V2, V3…), anciennes factures FA consultables
   function renderFactureBar(pr, total, fmt){
     const bar = document.getElementById('factureBar'); if (!bar) return;
-    if (!pr.numero_facture){
-      bar.innerHTML = `<button class="btn" id="btnFacture">🧾 Transformer en facture</button>`;
-      document.getElementById('btnFacture').onclick = () => {
-        if (!['accepte','fabrication','livre','paye'].includes(pr.statut || '') && !confirm("Ce devis n'est pas marqué « Accepté ». Créer la facture quand même ?")) return;
-        const ac = parseFloat(state.params.acompte_pct) || 0;
-        const numLocal = prochaineFacture();
-        state.projet.numero_facture = numLocal;
-        if (getDriveUrl()){   // numéro de facture commun à tous les appareils
-          const m = /^FA-(\d{4})-(\d+)$/.exec(numLocal);
-          driveCall({ action:'numero', prefixe:'FA', an: m ? +m[1] : new Date().getFullYear(), minimum: m ? +m[2] - 1 : 0 }).then(r => {
-            if (r && r.numero && state.projet.numero_facture === numLocal){
-              state.projet.numero_facture = r.numero;
-              try { localStorage.setItem(COMPTEUR_FA_KEY, r.numero); } catch(e){}
-              libAdd(state); renderClientView();
-            }
-          }).catch(() => {});
-        }
-        state.projet.date_facture = aujourdhuiISO();
-        state.projet.acompte_verse = ac > 0 && ac < 100 ? Math.round(total * ac) / 100 : 0;
-        if (!['fabrication','livre','paye'].includes(state.projet.statut)) changerStatut(state, 'accepte');
-        vueFacture = true; libAdd(state); writeStateIntoForm(); renderClientView();
-      };
-      return;
-    }
-    bar.innerHTML = `<div class="fb-onglets"><button class="btn${vueFacture ? '' : ' primary'}" data-vue="devis">Devis ${escapeHtml(pr.numero_devis || '')}</button>
-      <button class="btn${vueFacture ? ' primary' : ''}" data-vue="facture">Facture ${escapeHtml(pr.numero_facture)}</button></div>
-      ${vueFacture ? `<label class="fb-ac">Acompte déjà versé <input type="number" id="factAcompte" step="0.01" value="${parseFloat(pr.acompte_verse) || 0}"> €</label>
-      <label class="fb-ac">Date de facture <input type="date" id="factDate" value="${pr.date_facture || ''}"></label>` : ''}`;
+    const prochV = prochaineVersion(pr.numero_devis);
+    bar.innerHTML = `<button class="btn primary" id="btnAbby" style="background:#c2581c;border-color:#c2581c;">🧾 Préparer la facture Abby</button>
+      ${pr.numero_devis ? `<button class="btn" id="btnVersion">↻ Refaire en ${escapeHtml(prochV.slice(prochV.lastIndexOf('-') + 1))}</button>` : ''}
+      ${pr.numero_facture ? `<div class="fb-onglets"><button class="btn${vueFacture ? '' : ' primary'}" data-vue="devis">Devis</button>
+        <button class="btn${vueFacture ? ' primary' : ''}" data-vue="facture">Ancienne facture ${escapeHtml(pr.numero_facture)}</button></div>` : ''}`;
+    document.getElementById('btnAbby').onclick = () => ouvrirAbby(pr, fmt);
+    const bv = document.getElementById('btnVersion'); if (bv) bv.onclick = () => refaireVersion();
     bar.querySelectorAll('[data-vue]').forEach(b => b.onclick = () => { vueFacture = b.dataset.vue === 'facture'; renderClientView(); });
-    const a = document.getElementById('factAcompte'), d = document.getElementById('factDate');
-    if (a) a.onchange = () => { state.projet.acompte_verse = parseFloat(a.value) || 0; libAdd(state); renderClientView(); };
-    if (d) d.onchange = () => { state.projet.date_facture = d.value; libAdd(state); renderClientView(); };
+  }
+
+  // Refaire un devis : nouveau projet avec le même numéro + -V2, -V3… L'ancien devis reste tel quel dans « Mes projets ».
+  function refaireVersion(){
+    readFormIntoState();
+    const num = prochaineVersion(state.projet.numero_devis);
+    if (!confirm(`Créer le devis ${num} à partir de celui-ci ?\n\nL'ancien devis ${state.projet.numero_devis} reste tel quel dans « Mes projets ».`)) return;
+    libAdd(state);   // on enregistre l'ancien tel qu'il est
+    const n = JSON.parse(JSON.stringify(state));
+    delete n._uid; delete n._driveId; delete n.timers;
+    Object.assign(n.projet, { numero_devis: num, numero_auto: false, numero_reserve: true, date_devis: aujourdhuiISO(),
+      statut: 'brouillon', statut_dates: {}, numero_facture: '', date_facture: '', acompte_verse: 0 });
+    changerStatut(n, 'brouillon');
+    state = n; vueFacture = false;
+    libAdd(state); writeStateIntoForm(); renderClientView();
+    alert(`Devis ${num} créé. Modifie-le, puis imprime-le.`);
+  }
+
+  // Récapitulatif à recopier dans Abby : le logiciel ne crée pas de facture
+  function texteAbby(pr, fmt, acompte){
+    const d = window._devisAbby || { lignes: [] }, ident = identite();
+    const dFr = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR') : '';
+    const t = [];
+    t.push('CLIENT');
+    t.push(pr.client || '(nom du client à saisir)');
+    if (pr.adresse) t.push(pr.adresse);
+    if (pr.siren) t.push('SIREN ' + sirenAffiche(pr.siren));
+    if (pr.email) t.push(pr.email);
+    t.push('');
+    t.push('DEVIS ' + (pr.numero_devis || '—') + (pr.date_devis ? ' du ' + dFr(pr.date_devis) : '') + (pr.nom ? ' · ' + pr.nom : ''));
+    t.push('');
+    t.push('LIGNES (désignation · qté · prix unitaire)');
+    d.lignes.forEach(l => t.push(l.des + (l.detail ? ' (' + l.detail + ')' : '') + ' · ' + l.qte + ' · ' + fmt(l.pu)));
+    if (d.remise > 0) t.push('Remise commerciale' + (d.remiseLbl || '') + ' : − ' + fmt(d.remise));
+    t.push('');
+    t.push('TOTAL : ' + fmt(d.total) + (d.tva > 0 ? ' TTC' : '  (TVA 0,00 €, art. 293 B du CGI)'));
+    if (acompte > 0){
+      t.push('ACOMPTE DÉJÀ VERSÉ : ' + fmt(acompte));
+      t.push('RESTE À PAYER : ' + fmt(d.total - acompte));
+    }
+    return t.join('\n');
+  }
+  function ouvrirAbby(pr, fmt){
+    readFormIntoState();
+    let m = document.getElementById('abbyModal');
+    if (!m){
+      m = document.createElement('div'); m.id = 'abbyModal'; m.className = 'no-print';
+      m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;';
+      document.body.appendChild(m);
+      m.addEventListener('click', e => { if (e.target === m) m.style.display = 'none'; });
+    }
+    const ac = parseFloat(state.projet.acompte_verse) || 0;
+    m.innerHTML = `<div style="background:#fff;border:1.5px solid #101113;border-radius:8px;padding:20px;max-width:560px;width:100%;font-family:'Public Sans',sans-serif;">
+      <h3 style="font-family:'Saira',sans-serif;margin:0 0 2px;font-size:22px;">À recopier dans Abby</h3>
+      <p style="margin:0;color:#6b6b70;font-size:13px;">Le logiciel ne crée pas de facture : il prépare les infos.</p>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;">Acompte déjà versé <input type="number" id="abbyAcompte" step="0.01" min="0" value="${ac}" style="width:120px;padding:4px 6px;"> €</label>
+      <pre class="abby-pre" id="abbyTexte"></pre>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><button class="btn primary" id="abbyCopier" style="background:#c2581c;border-color:#c2581c;">📋 Copier</button>
+        <button class="btn" id="abbyFermer">Fermer</button><span id="abbyInfo" style="font-size:12px;color:#2e8b57;"></span></div></div>`;
+    m.style.display = 'flex';
+    const maj = () => { document.getElementById('abbyTexte').textContent = texteAbby(state.projet, fmt, parseFloat(document.getElementById('abbyAcompte').value) || 0); };
+    maj();
+    document.getElementById('abbyAcompte').oninput = maj;
+    document.getElementById('abbyAcompte').onchange = () => { state.projet.acompte_verse = parseFloat(document.getElementById('abbyAcompte').value) || 0; libAdd(state); };
+    document.getElementById('abbyFermer').onclick = () => { m.style.display = 'none'; };
+    document.getElementById('abbyCopier').onclick = async () => {
+      const txt = document.getElementById('abbyTexte').textContent, info = document.getElementById('abbyInfo');
+      try { await navigator.clipboard.writeText(txt); }
+      catch(e){
+        const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(err){} ta.remove();
+      }
+      info.textContent = 'Copié ✓';
+      setTimeout(() => { info.textContent = ''; }, 2500);
+    };
   }
 
   // ---------- Vue client (étape 6) ----------
@@ -2367,45 +2539,45 @@
     const data = computeAndRenderResult();
     const { dessin, decoupe, assemblage, peinture, forfaits, matAuto, matCompte,
             coutDessin, coutDecoupe, coutAssemblage, coutPeinture,
-            coutForfaits, coutMateriaux, p, fmt, fmtH } = data;
+            coutForfaits, coutMateriaux, p, fmt: fmt0, fmtH } = data;
+    const fmt = x => fmt0(x).replace(/\u202f/g, '\u00a0');   // espace fine pas toujours dans les polices du devis
     const mf = 1 + p.marge / 100;
     const sumH = arr => arr.reduce((s,t) => s + t.heures, 0);
     const pr = state.projet;
 
-    // ---- En-tête client ----
-    const dateStr = pr.date_devis
-      ? new Date(pr.date_devis).toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' })
-      : new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
-
-    const headerHTML = `<div class="client-header">
-      <div class="ch-left">
-        <div class="ch-brand"><img src="logo-driv3d.png" alt="D-RIV3D Création" style="height:40px;width:auto;display:block;margin-bottom:4px;"></div>
-        <div class="ch-contact">driv3dfr@gmail.com</div>
-        ${p.nom_legal ? `<div class="ch-contact">${escapeHtml(p.nom_legal)}</div>` : ''}
-        ${p.adresse_atelier ? `<div class="ch-contact">${escapeHtml(p.adresse_atelier)}</div>` : ''}
-        ${p.siret ? `<div class="ch-contact">SIRET ${escapeHtml(p.siret)}</div>` : ''}
+    // ---- En-tête client (modèle « bandeau noir ») ----
+    const dFr = iso => new Date((iso || aujourdhuiISO()) + 'T12:00:00').toLocaleDateString('fr-FR');
+    const dateStr = dFr(pr.date_devis);
+    const ident = identite();
+    const jours = parseInt(p.validite_jours, 10);
+    const finValidite = jours > 0 ? new Date(new Date((pr.date_devis || aujourdhuiISO()) + 'T12:00:00').getTime() + jours * 86400000).toLocaleDateString('fr-FR') : '';
+    const ev = getEchelleVal();
+    const projetTitre = (pr.nom ? escapeHtml(pr.nom) + ' · ' : '') + 'maquette au 1:' + (ev || '') + 'e';
+    const emetteur = [
+      ident.nom_commercial ? `<span class="dv-nom">${escapeHtml(ident.nom_commercial)}</span>` : '',
+      ident.nom_legal ? escapeHtml(ident.nom_legal) : '',
+      ident.adresse ? escapeHtml(ident.adresse) : '',
+      [ident.telephone, ident.email].filter(Boolean).map(escapeHtml).join(' · '),
+      ident.siret ? 'SIRET ' + escapeHtml(siretAffiche(ident.siret)) : ''
+    ].filter(Boolean).join('<br>');
+    const clientBloc = [
+      `<span class="dv-nom">${pr.client ? escapeHtml(pr.client) : '<em>Client non renseigné</em>'}</span>`,
+      pr.adresse ? escapeHtml(pr.adresse) : '',
+      pr.siren ? 'SIREN ' + escapeHtml(sirenAffiche(pr.siren)) : ''
+    ].filter(Boolean).join('<br>');
+    const numAff = vueFacture ? pr.numero_facture : pr.numero_devis;
+    const headerHTML = `<div class="dv-band"><img src="logo-driv3d-blanc.png" alt="D-RIV3D Création">
+      <div><div class="dv-titre">${vueFacture ? 'Facture' : 'Devis'}</div><div class="dv-num">N° ${numAff ? escapeHtml(numAff) : '—'}</div></div></div>
+    <div class="dv-corps">
+      <div class="dv-parties">
+        <div><div class="dv-lbl">Émis par</div><p>${emetteur}</p></div>
+        <div><div class="dv-lbl">Client</div><p>${clientBloc}</p>
+          <div class="dv-dates">${vueFacture
+            ? `<div><div class="dv-lbl">Date</div>${dFr(pr.date_facture)}</div>${pr.numero_devis ? `<div><div class="dv-lbl">Devis d'origine</div>${escapeHtml(pr.numero_devis)}</div>` : ''}`
+            : `<div><div class="dv-lbl">Date</div>${dateStr}</div>${finValidite ? `<div><div class="dv-lbl">Valable jusqu'au</div>${finValidite}</div>` : ''}`}</div>
+        </div>
       </div>
-      <div class="ch-right">
-        ${vueFacture ? `<div class="ch-devis-num">Facture ${escapeHtml(pr.numero_facture)}</div>
-        <div class="ch-date">Date : ${new Date((pr.date_facture || aujourdhuiISO()) + 'T12:00:00').toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' })}</div>
-        ${pr.numero_devis ? `<div class="ch-date">Devis d'origine : ${escapeHtml(pr.numero_devis)} du ${dateStr}</div>` : ''}`
-        : `<div class="ch-devis-num">Devis ${pr.numero_devis ? escapeHtml(pr.numero_devis) : '—'}</div>
-        <div class="ch-date">Établi le ${dateStr}</div>`}
-      </div>
-    </div>
-    <div class="client-info">
-      <div class="ci-section">
-        <div class="ci-label">Client</div>
-        <div class="ci-val">${pr.client ? escapeHtml(pr.client) : '<em>Non renseigné</em>'}</div>
-        ${pr.adresse ? `<div class="ci-val">${escapeHtml(pr.adresse)}</div>` : ''}
-        ${pr.email ? `<div class="ci-val">${escapeHtml(pr.email)}</div>` : ''}
-        ${pr.telephone ? `<div class="ci-val">${escapeHtml(pr.telephone)}</div>` : ''}
-      </div>
-      <div class="ci-section">
-        <div class="ci-label">Projet</div>
-        <div class="ci-val">${pr.nom ? escapeHtml(pr.nom) : '<em>Non renseigné</em>'}</div>
-        ${pr.description ? `<div class="ci-val" style="color:var(--ink-soft);font-size:13px;">${escapeHtml(pr.description)}</div>` : ''}
-      </div>
+      <div class="dv-projet"><div class="dv-lbl">Projet</div>${projetTitre}${pr.description ? `<small>${escapeHtml(pr.description)}</small>` : ''}</div>
     </div>`;
 
     // ---- Grandes catégories seulement ----
@@ -2430,42 +2602,45 @@
     const tvaClient         = totalHTClient * (p.tva/100);
     const totalTTCClient    = totalHTClient + tvaClient;
 
-    function catRow(label, montant){
-      if (montant <= 0) return '';
-      return `<tr><td class="label">${label}</td><td class="val">${fmt(montant)}</td></tr>`;
+    // Lignes du devis : 1 × montant par poste (les heures restent dans l'estimatif détaillé)
+    const lignesDevis = [
+      ['Conception & dessin', '', coutMODessin],
+      ['Préparation impression & découpe', '', coutMODecoupe],
+      ['Assemblage', '', coutMOAssemblage],
+      ['Peinture & finition', '', coutMOPeinture],
+      ['Matériaux & fournitures', '', matClient],
+      ['Prestations', 'Impression 3D, socle, options', forfClient],
+      [`Livraison express (+${p.express_pct} %)`, '', expressClient]
+    ].filter(l => l[2] > 0.004).map(l => ({ des: l[0], detail: l[1], qte: 1, pu: Math.round(l[2] * 100) / 100 }));
+    // Arrondis au centime : la somme des lignes doit tomber juste sur le sous-total (à recopier tel quel dans Abby)
+    if (lignesDevis.length){
+      const ecart = Math.round((Math.round(avantRemiseClient * 100) - lignesDevis.reduce((a, l) => a + Math.round(l.pu * 100), 0))) / 100;
+      if (ecart){ const g = lignesDevis.reduce((a, l) => l.pu > a.pu ? l : a); g.pu = Math.round((g.pu + ecart) * 100) / 100; }
     }
-
-    const breakdownHTML = `<table class="summary" style="margin-bottom:24px;">
-      ${catRow('Conception &amp; dessin',       coutMODessin)}
-      ${catRow('Préparation impression &amp; découpe', coutMODecoupe)}
-      ${catRow('Assemblage',                    coutMOAssemblage)}
-      ${catRow('Peinture &amp; finition',       coutMOPeinture)}
-      ${catRow('Matériaux &amp; fournitures',   matClient)}
-      ${catRow('Prestations (impression 3D, socle, options…)', forfClient)}
-      ${catRow(`Livraison express (+${p.express_pct} %)`, expressClient)}
-    </table>`;
+    const breakdownHTML = `<div class="dv-corps" style="padding-top:0;"><table class="dv-lignes">
+      <tr><th>Désignation</th><th class="n">Qté</th><th class="n">Prix unitaire</th><th class="n">Total</th></tr>
+      ${lignesDevis.map(l => `<tr><td class="dv-des">${escapeHtml(l.des)}${l.detail ? `<small>${escapeHtml(l.detail)}</small>` : ''}</td>
+        <td class="n">${l.qte}</td><td class="n">${fmt(l.pu)}</td><td class="n">${fmt(l.pu * l.qte)}</td></tr>`).join('')}
+    </table></div>`;
 
     const remiseLbl = state.projet.remise_type === 'pct' ? ` (${state.projet.remise} %)` : '';
     const remiseHTML = remiseClient > 0
       ? `<tr><td class="label">Sous-total</td><td class="val">${fmt(avantRemiseClient)}</td></tr>` +
         `<tr><td class="label">Remise commerciale${remiseLbl}</td><td class="val">− ${fmt(remiseClient)}</td></tr>` : '';
-    const summaryHTML = remiseHTML + ((p.tva > 0)
-      ? `<tr><td class="label">Total HT</td><td class="val">${fmt(totalHTClient)}</td></tr>` +
-        `<tr><td class="label">TVA (${p.tva} %)</td><td class="val">${fmt(tvaClient)}</td></tr>` +
-        `<tr class="total"><td class="label">Total TTC</td><td class="val">${fmt(totalTTCClient)}</td></tr>`
-      : `<tr class="total"><td class="label">Total net à payer</td><td class="val">${fmt(totalHTClient)}</td></tr>` +
-        `<tr><td class="label" colspan="2" style="font-size:12px;font-style:italic;">${MENTION_TVA}</td></tr>`);
+    const summaryHTML = remiseHTML +
+      `<tr><td class="label">Total HT</td><td class="val">${fmt(totalHTClient)}</td></tr>` +
+      `<tr><td class="label">TVA${p.tva > 0 ? ` (${p.tva} %)` : ''}</td><td class="val">${fmt(tvaClient)}</td></tr>` +
+      `<tr class="total"><td class="label">${p.tva > 0 ? 'Total TTC' : 'Total'}</td><td class="val">${fmt(totalTTCClient)}</td></tr>`;
 
     document.getElementById('clientBreakdownContainer').innerHTML = headerHTML + breakdownHTML;
-    const conditionsHTML = `<tr><td class="label" colspan="2" style="font-size:12px;color:var(--ink-soft);padding-top:14px;line-height:1.5;">
-      Prix ferme établi sur la base des plans et informations fournis. Toute modification du projet (pièces, niveau de détail, dimensions, options) fera l'objet d'un avenant au présent devis.</td></tr>` + conditionsDevis(pr, p, totalTTCClient, fmt);
+    const conditionsHTML = conditionsDevis(pr, p, totalTTCClient, fmt) +
+      ' Prix ferme établi sur la base des plans et informations fournis ; toute modification du projet (pièces, niveau de détail, dimensions, options) fera l\'objet d\'un avenant au présent devis.';
     const acVerse = parseFloat(pr.acompte_verse) || 0;
-    const factureHTML = `${acVerse > 0 ? `<tr><td class="label">Acompte déjà versé</td><td class="val">− ${fmt(acVerse)}</td></tr>
-        <tr class="total"><td class="label">Reste à payer</td><td class="val">${fmt(totalTTCClient - acVerse)}</td></tr>` : ''}
-      <tr><td class="label" colspan="2" style="font-size:12px;color:var(--ink-soft);padding-top:14px;line-height:1.5;">
-      Paiement à réception de la facture, par virement ou chèque. Pas d'escompte pour paiement anticipé.<br>
-      En cas de retard de paiement, pénalités au taux de trois fois le taux d'intérêt légal. Pour les clients professionnels, indemnité forfaitaire de 40 € pour frais de recouvrement (art. L441-10 du Code de commerce).</td></tr>`;
-    document.getElementById('clientSummaryTable').innerHTML = summaryHTML + (vueFacture ? factureHTML : conditionsHTML);
+    const factureHTML = `${acVerse > 0 ? `Acompte déjà versé : ${fmt(acVerse)}. <strong>Reste à payer : ${fmt(totalTTCClient - acVerse)}</strong>.<br>` : ''}Paiement à réception de la facture, par virement ou chèque.`;
+    document.getElementById('clientSummaryTable').innerHTML = summaryHTML;
+    document.getElementById('clientConditions').innerHTML = vueFacture ? factureHTML : conditionsHTML;
+    document.getElementById('devisLegal').textContent = (p.tva > 0 ? '' : MENTION_TVA + '. ') + MENTIONS_BAS;
+    window._devisAbby = { lignes: lignesDevis, remise: remiseClient, remiseLbl, totalHT: totalHTClient, tva: tvaClient, total: totalTTCClient };
     renderFactureBar(pr, totalTTCClient, fmt);
     document.querySelector('.choix-ctrl').style.display = vueFacture ? 'none' : '';
     document.getElementById('bonAccord').style.display = vueFacture ? 'none' : '';
@@ -3134,11 +3309,25 @@
     if (t && !t.classList.contains('active')) t.click();
     computeAndRenderResult(true);
     const pr = state.projet, titre = document.title;
-    document.title = ['Devis', pr.numero_devis, pr.client || pr.nom].filter(Boolean).join(' ').replace(/[\\/:*?"<>|]/g, ' ').trim();
+    // Nom proposé pour le PDF : « D-2027-MAQ-001 - Client - Projet » (à ranger dans Drive : Admin-Devis-D-Riv3D/MAQ)
+    const num = vueFacture ? pr.numero_facture : pr.numero_devis;
+    document.title = [num, pr.client, pr.nom].map(x => String(x || '').replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean).join(' - ') || 'Devis';
     const remettre = () => { document.title = titre; window.removeEventListener('afterprint', remettre); };
     window.addEventListener('afterprint', remettre);
-    setTimeout(() => { window.print(); setTimeout(remettre, 1500); }, 150);
+    setTimeout(() => { ajusterPageDevis(); window.print(); setTimeout(remettre, 1500); }, 150);
   }
+  // Le devis tient sur une seule page A4 : s'il dépasse, on le réduit juste ce qu'il faut à l'impression
+  function ajusterPageDevis(){
+    const el = document.getElementById('devisA4'); if (!el || !el.offsetParent) return;
+    el.style.zoom = ''; el.style.width = '';
+    document.body.classList.add('dv-mesure');
+    const h = el.scrollHeight;
+    document.body.classList.remove('dv-mesure');
+    const page = 1118;   // hauteur d'une page A4 en pixels (297 mm), avec une petite marge
+    if (h > page){ const z = page / h; el.style.zoom = z.toFixed(3); el.style.width = (794 / z).toFixed(0) + 'px'; }
+  }
+  window.addEventListener('beforeprint', ajusterPageDevis);
+  window.addEventListener('afterprint', () => { const el = document.getElementById('devisA4'); if (el){ el.style.zoom = ''; el.style.width = ''; } });
 
   // Sauvegarder automatiquement quand on quitte une étape
   const _origRead = readFormIntoState;
@@ -3426,6 +3615,7 @@
     try {
       const r = await driveCall({ action:'numero', prefixe:'MQ', an: i ? i.an : new Date().getFullYear(), minimum: i ? i.n - 1 : 0 });
       if (!r || !r.numero) return;
+      { const ri = numeroInfo(r.numero); if (ri) r.numero = formatNumero(ri.an, ri.n); }   // le Drive compte en MQ-AAAA-NNN
       pr.numero_devis = r.numero; pr.numero_reserve = true;
       retenirNumero(r.numero);
       if (state._uid === uid){
